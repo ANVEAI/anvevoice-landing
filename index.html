@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnveVoice - AI Voice Agents for Indian SMBs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            padding: 20px 0;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #ffd700;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .price-tag {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.6);
+        }
+        
+        .secondary-button {
+            background: transparent;
+            border: 2px solid white;
+        }
+        
+        .secondary-button:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        .features {
+            background: white;
+            padding: 80px 20px;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 20px;
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .pricing {
+            background: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .pricing h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        
+        .pricing-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .pricing-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-card .price {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .pricing-card .price span {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .pricing-card ul li {
+            padding: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .pricing-card ul li:before {
+            content: "✓ ";
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        footer p {
+            opacity: 0.8;
+        }
+        
+        .contact {
+            margin-top: 20px;
+        }
+        
+        .contact a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+            
+            .price-tag {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Anve<span>Voice</span></a>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Voice AI for Indian SMBs</h1>
+            <h2>Cut response time from hours to 3 seconds. Handle 80% of support queries automatically.</h2>
+            <div class="price-tag">Starting at ₹3,999/month</div>
+            <br><br>
+            <a href="mailto:hello@anvevoice.app" class="cta-button">Book Free Demo</a>
+            <a href="#features" class="cta-button secondary-button">Learn More</a>
+        </div>
+    </section>
+    
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Why Choose AnveVoice?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>3-Second Response</h3>
+                    <p>Your AI voice agent answers instantly, 24/7. No more waiting, no more missed leads.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>80% Automation</h3>
+                    <p>Handle routine queries automatically. Your team focuses on what matters.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Save ₹50K/Month</h3>
+                    <p>Reduce support costs by up to 80%. Scale without hiring more staff.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🇮🇳</div>
+                    <h3>Built for India</h3>
+                    <p>Razorpay integration. UPI payments. 10+ Indian languages supported.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>One-Line Setup</h3>
+                    <p>Add one line of code to your website. AI agent live in 30 seconds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Real Actions</h3>
+                    <p>Not just chat—your AI can navigate, fill forms, and take real actions on your site.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="stats">
+        <div class="container">
+            <h2>Trusted by Growing Businesses</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>50K+</h3>
+                    <p>Conversations Handled</p>
+                </div>
+                <div class="stat-item">
+                    <h3>&lt;500ms</h3>
+                    <p>Response Time</p>
+                </div>
+                <div class="stat-item">
+                    <h3>80%</h3>
+                    <p>Queries Automated</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10+</h3>
+                    <p>Indian Languages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="pricing">
+        <div class="container">
+            <h2>Simple, Transparent Pricing</h2>
+            <div class="pricing-card">
+                <h3>Growth Plan</h3>
+                <div class="price">₹3,999<span>/month</span></div>
+                <p>Perfect for growing Indian SMBs</p>
+                <ul>
+                    <li>7 Million tokens/month</li>
+                    <li>Unlimited voice agents</li>
+                    <li>Razorpay integration</li>
+                    <li>10+ languages</li>
+                    <li>Real DOM actions</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="mailto:hello@anvevoice.app" class="cta-button" style="margin-top: 20px;">Get Started</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AnveVoice. Built for Indian SMBs.</p>
+            <div class="contact">
+                <p>📧 <a href="mailto:hello@anvevoice.app">hello@anvevoice.app</a></p>
+                <p>🐦 <a href="https://twitter.com/ANVEAI" target="_blank">@ANVEAI</a></p>
+                <p>💼 <a href="https://linkedin.com/company/anve-ai" target="_blank">LinkedIn</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
